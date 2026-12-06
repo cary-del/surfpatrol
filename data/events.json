@@ -1,6 +1,11 @@
 [
-  {"date": "2026-12-10", "time": "10:00 AM", "title": "Morning patrol, Lake Catherine", "details": "Two boats out. Music at regulation volume (maximum).", "status": "Confirmed", "hot": true},
-  {"date": "2026-12-11", "time": "10:00 AM", "title": "Morning patrol, Lake Catherine", "details": "Shoulder-season session. Wetsuits recommended, complaints not.", "status": "Confirmed", "hot": true},
-  {"date": "2026-12-12", "time": "4:00 PM", "title": "Shareholder meeting, the Sandbar", "details": "Agenda: surf-style vs. skim boards, final vote. Founders' tab open.", "status": "Mandatory", "hot": false},
-  {"date": "2026-12-18", "time": "10:00 AM", "title": "Operation Nathan", "details": "Extraction from broken boat, de-pouting, round of drinks. Polymarket open.", "status": "High stakes", "hot": false}
+  {"date": "2026-12-12", "time": "4:00 PM", "title": "Off-season shareholder meeting", "details": "The Sandbar, or wherever's open. Agenda: surf-style vs. skim boards. Everyone votes. Only the founders' votes count.", "status": "Mandatory", "hot": true},
+  {"date": "2026-12-31", "time": "11:59 PM", "title": "New Year's ice check", "details": "Founders stare at the frozen lake and say \"soon.\" Attendance optional, staring mandatory.", "status": "Ceremonial", "hot": false},
+  {"date": "2027-01-16", "time": "10:00 AM", "title": "Couch session", "details": "Wakesurf videos on the big screen at regulation volume (maximum). Neighbors have been notified. Again.", "status": "Indoor patrol", "hot": false},
+  {"date": "2027-02-06", "time": "10:00 AM", "title": "Operation Nathan, winter phase", "details": "Boat still broken. Nathan still pouting. Polymarket odds shifting.", "status": "High stakes", "hot": false},
+  {"date": "2027-02-14", "time": "All day", "title": "Valentine's Day", "details": "Dedicate a song on the patrol playlist to someone you love. It will be played loud enough for them to hear it from Antioch.", "status": "Romantic", "hot": false},
+  {"date": "2027-03-06", "time": "10:00 AM", "title": "Board waxing ceremony", "details": "Wakesurf boards don't need wax. We wax them anyway, for morale.", "status": "Pointless", "hot": false},
+  {"date": "2027-03-20", "time": "10:00 AM", "title": "First day of spring", "details": "Cary checks the water temperature, then ignores it.", "status": "Tradition", "hot": false},
+  {"date": "2027-04-01", "time": "10:00 AM", "title": "Season opener", "details": "Boats, lifts and piers go in. First patrol of the season. Not an April Fools' joke. We're serious. Mostly.", "status": "Not a joke", "hot": true},
+  {"date": "2027-10-31", "time": "10:00 AM", "title": "Last patrol of the season", "details": "Final ride before the boats, lifts and piers come out. Costumes optional, wetsuits not. Mourning period begins at noon.", "status": "Emotional", "hot": true}
 ]
