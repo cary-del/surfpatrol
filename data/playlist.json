@@ -1,0 +1,13 @@
+{
+  "spotify_url": "",
+  "now_playing": {"title": "Sheesh!", "artist": "Surfaces, Tai Verdes"},
+  "tracks": [
+    {"title": "Sheesh!", "artist": "Surfaces, Tai Verdes", "tag": "Anthem"},
+    {"title": "Neighbors", "artist": "J. Cole", "tag": "Required reading"},
+    {"title": "Sunday Best", "artist": "Surfaces", "tag": ""},
+    {"title": "Good Day", "artist": "Surfaces", "tag": ""},
+    {"title": "Banana Pancakes", "artist": "Jack Johnson", "tag": ""},
+    {"title": "Island in the Sun", "artist": "Weezer", "tag": ""},
+    {"title": "Riptide", "artist": "Vance Joy", "tag": ""}
+  ]
+}

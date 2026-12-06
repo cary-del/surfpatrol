@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surf Patrol</title>
+<meta name="description" content="The private, exclusive, unreasonably loud wakesurf patrol of Lake Catherine on the Chain O'Lakes.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a loud, sarcastic members-only club with a boat and a bar tab
+   IDEA the patrol's own lake-house sticker sheet and clipboard: a badge, a wake, a sign-up sheet nobody passes
+   PICTURE a layered wakesurf wave scene behind the patrol badge, the wake rolling across the full first screen
+   COLOUR lake teal fields, deep navy ink, boat-deck orange accent, off-white foam
+   TYPE Bowlby One (chunky badge lettering) + Work Sans
+   LAYOUT laptop: nav, then badge left on the wave with title + CTA beside it; phone: title, badge, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#fdfaf3,#0c1626);--ink:light-dark(#15233f,#eef3f7);--soft:light-dark(#4a5873,#a9b8c9);--teal:#24a19c;--tealD:light-dark(#137a77,#2fc2bc);--navy:#15233f;--orange:#e0823d;--panel:light-dark(#ffffff,#13213a);--line:light-dark(#dfe4ea,#233656);--foam:light-dark(#e8f6f4,#11283a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Bowlby One","Arial Black",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,68px)}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--tealD)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:"Bowlby One",sans-serif;font-size:20px;margin-right:auto}
+nav .brand img{width:40px;height:40px;object-fit:cover;object-position:top;border-radius:50%;background:#fff}
+nav .links{display:flex;flex-wrap:wrap;gap:4px}
+nav .links a{color:#dfe9f2;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav .links a:hover,nav .links a:focus-visible{background:#ffffff1a;color:#fff}
+nav .links a[aria-current=page]{background:var(--teal);color:#06232a}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--navy);background:var(--orange);color:#1b1206;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.alt{background:transparent;color:var(--ink);border-color:currentColor}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.page{display:none}
+.page.on{display:block}
+.hero{position:relative;background:linear-gradient(#bfe6ea,#e9f6f3 55%);color:var(--navy);overflow:hidden}
+:root[data-theme=dark] .hero{background:linear-gradient(#0f2a3c,#123046 55%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#0f2a3c,#123046 55%)}}
+.hero svg.sea{position:absolute;inset:auto 0 0 0;width:100%;height:62%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(78svh,640px)}
+.badge{background:#fff;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;padding:6%;box-shadow:0 0 0 8px var(--navy),0 18px 0 8px #0b162a33;max-width:400px;width:100%;justify-self:center}
+.badge img{width:100%;height:100%;object-fit:contain}
+.hero h1{color:var(--ink)}
+.hero .lede{font-size:19px;color:var(--ink);margin:16px 0 22px;max-width:34ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:inline-flex;gap:8px;align-items:center;background:var(--navy);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-bottom:16px}
+.status i{width:10px;height:10px;border-radius:50%;background:#59e08f;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.status i{animation:none}.wake{animation:none!important}}
+.wake{animation:roll 9s ease-in-out infinite alternate}
+@keyframes roll{to{transform:translateX(-40px)}}
+.strip{background:var(--navy);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:18px}
+.strip b{display:block;font-family:"Bowlby One",sans-serif;font-weight:400;font-size:24px;color:#7fe0d9}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.quote{border-left:6px solid var(--orange);padding:6px 0 6px 18px;font-size:20px;font-weight:500;margin:8px 0 14px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px}
+.person{background:var(--foam);border-radius:14px;padding:22px}
+.person .role{color:var(--tealD);font-weight:700;margin-bottom:8px}
+.mvv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mvv .card{border-top:0;background:var(--foam);border:0}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:18px}
+.vals div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:16px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.rule .tag{display:inline-block;font-size:13px;font-weight:700;color:#1b1206;background:var(--orange);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.rule.probation{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rule.probation .tag{background:#ff6b6b}
+form{display:grid;gap:16px;max-width:640px}
+label{font-weight:700;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px "Work Sans",sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);min-height:48px}
+textarea{min-height:96px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.check input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--teal)}
+input[type=range]{padding:0;accent-color:var(--orange);border:0;background:none}
+.db{font-weight:700;color:var(--tealD)}
+.result{display:none;background:var(--navy);color:#fff;border-radius:14px;padding:22px}
+.result.on{display:block}
+.events{display:grid;gap:12px}
+.ev{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.ev .when{font-family:"Bowlby One",sans-serif;font-size:26px;line-height:1;white-space:nowrap;color:var(--tealD)}
+.ev .when small{display:block;font-family:"Work Sans",sans-serif;font-size:14px;font-weight:700;color:var(--soft);margin-top:4px}
+.pill{white-space:nowrap;font-weight:700;font-size:14px;border-radius:999px;padding:6px 12px;background:var(--foam);color:var(--tealD)}
+.pill.hot{background:var(--orange);color:#1b1206}
+.tracks{display:grid;gap:8px}
+.tr{display:grid;grid-template-columns:40px minmax(0,1fr) max-content;gap:14px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.tr .n{font-family:"Bowlby One",sans-serif;color:var(--orange);font-size:20px}
+.tr .t{font-weight:700}
+.tr .a{color:var(--soft);font-size:15px}
+.player{background:var(--navy);color:#fff;border-radius:16px;padding:22px;display:grid;gap:10px}
+.eq{display:flex;gap:4px;align-items:flex-end;height:60px}
+.eq span{flex:1;background:var(--teal);border-radius:3px 3px 0 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gal figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gal svg,.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.spot iframe{width:100%;height:352px;border:0;border-radius:12px}
+.gal figcaption{padding:10px 14px;font-size:14px;color:var(--soft)}
+.lock{display:flex;gap:12px;align-items:center;background:var(--foam);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-weight:500}
+footer{background:var(--navy);color:#c9d6e3}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-family:"Bowlby One",sans-serif;font-weight:400;font-size:20px}
+.preview-flag{background:var(--orange);color:#1b1206;text-align:center;font-size:14px;font-weight:700;padding:6px 16px}
+@media(max-width:860px){.mvv{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:40px}.badge{max-width:240px;order:2}.ev{grid-template-columns:max-content minmax(0,1fr)}.ev .pill{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#home"><img src="logo.jpg" alt="">Surf Patrol</a>
+  <div class="links" id="links">
+    <a href="#home">Home</a><a href="#about">About Us</a><a href="#conduct">Code of Conduct</a><a href="#events">Events</a><a href="#playlist">Playlist</a><a href="#gallery">Gallery</a><a href="#apply">Apply</a>
+  </div>
+</div></nav>
+
+<main>
+<section class="page" id="p-home">
+  <div class="hero band">
+    <svg class="sea" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#7fd0cb" d="M0 120 C240 60 420 170 720 110 S1200 40 1440 110 V400 H0Z"/>
+      <path class="wake" fill="#2fb2ab" d="M-60 190 C200 130 420 240 760 170 S1240 120 1500 190 V400 H-60Z"/>
+      <path fill="#1d8f8b" d="M0 270 C300 220 560 310 900 250 S1300 230 1440 270 V400 H0Z"/>
+      <path fill="#15233f" d="M0 345 C320 320 640 370 980 335 S1340 330 1440 345 V400 H0Z"/>
+      <g fill="#fff" opacity=".85"><ellipse cx="260" cy="168" rx="70" ry="6"/><ellipse cx="980" cy="150" rx="90" ry="6"/><ellipse cx="620" cy="262" rx="60" ry="5"/><ellipse cx="1220" cy="256" rx="70" ry="5"/></g>
+    </svg>
+    <div class="wrap">
+      <div class="badge"><img src="logo.jpg" alt="Surf Patrol Lake Catherine badge: a wakesurfer on a wave behind a boat full of the crew"></div>
+      <div class="copy">
+        <div class="status" id="status"><i></i><span>Next patrol: Thursday morning</span></div>
+        <h1>We don't chase waves. We make them.</h1>
+        <p class="lede">The private, exclusive, unreasonably loud patrol of Lake Catherine, with occasional raids on Channel Lake. Water temperature is not our problem.</p>
+        <div class="ctas"><a class="btn" href="#apply">Apply (good luck)</a><a class="btn alt" href="#conduct">Read the rules</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="strip band"><div class="wrap">
+    <div><b>Thu + Fri</b>Morning patrols, rain, shine or "shoulder season"</div>
+    <div><b>2 founders</b>Both with permanent tabs at the Sandbar. Neither has paid.</div>
+    <div><b>Very few</b>Applicants accepted. Standards are stringent. And arbitrary.</div>
+  </div></div>
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <h2>What the patrol does</h2>
+      <p>We protect the killer waves of the Chain O'Lakes, secure near-exclusive use of the lake for official patrol business, and make sure every wave gets properly shredded on a consistent basis. Not just in summer. The patrol surfs in the shoulder seasons too, because the patrol does not check the water temperature first.</p>
+      <p>If you've heard bass coming across the water at 8 a.m. on a Thursday, you've met us.</p>
+    </div>
+    <div class="card">
+      <h3>The neighbor test</h3>
+      <div class="quote">"Neighbors think I'm sellin' dope."</div>
+      <p>J. Cole said it. The patrol lives it. When the boats roll out Thursday and Friday mornings with the music cranked, you must be prepared to explain, calmly and convincingly, to the neighbors that this is a surf operation. Probably.</p>
+      <p class="note">Lyric from "Neighbors" by J. Cole, quoted briefly for the joke.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="page" id="p-about"><div class="band"><div class="wrap">
+  <h2>About the patrol</h2>
+  <p>Surf Patrol is a private crew of wakesurfers who patrol Lake Catherine on the Chain O'Lakes, and occasionally Channel Lake when the waves there need supervision. Founded by two men of considerable lake celebrity, it exists so the best waves on the chain never go unshredded.</p>
+  <div class="people" style="margin-top:22px">
+    <div class="person"><h3>Cary</h3><div class="role">Founder. Unofficial Mayor of the Lakes.</div><p>Holds a permanent tab at the Sandbar and has never been asked to settle it, on account of celebrity status. If you spot his boat from any bar, you call him over. That's not a suggestion, it's in the Code.</p></div>
+    <div class="person"><h3>Tyler</h3><div class="role">Founder. King of the Stand-Up Jet Ski. Wake Surf Baller.</div><p>Also holds a permanent Sandbar tab, also never pays, also for celebrity reasons. Rules the stand-up jet ski with a firm hand and both legs intact, which is more than some can say.</p></div>
+  </div>
+</div></div>
+<div class="band" style="background:var(--foam)"><div class="wrap">
+  <h2>Mission, vision and values</h2>
+  <div class="mvv">
+    <div class="card"><h3>Mission</h3><p>Protect the killer waves of Lake Catherine, keep the lake as close to patrol-exclusive as legally possible, and shred consistently in every season.</p></div>
+    <div class="card"><h3>Vision</h3><p>A Chain O'Lakes where no wake goes wasted, no Thursday morning is quiet, and every bar on the water knows to call Cary over.</p></div>
+    <div class="card"><h3>Promise</h3><p>Feel-good music at volumes the neighbors will remember. Waves you'll talk about at the Sandbar. Exclusivity you'll brag about.</p></div>
+  </div>
+  <div class="vals">
+    <div><h3>Shred over shiver</h3>Cold water is a state of mind. The patrol's mind is elsewhere.</div>
+    <div><h3>Volume is a value</h3>If the music isn't loud, the patrol isn't out.</div>
+    <div><h3>Feel-good only</h3>Moody playlists may apply to a different patrol.</div>
+    <div><h3>Loyalty to the tab</h3>Respect the founders' Sandbar tabs. You will not be added to them.</div>
+    <div><h3>Leave no member pouting</h3>Especially Nathan. See the Code of Conduct.</div>
+    <div><h3>Driver drinks water</h3>Whoever's at the wheel picks water. That one's actually a rule.</div>
+  </div>
+</div></div></section>
+
+<section class="page" id="p-conduct"><div class="band"><div class="wrap">
+  <h2>Code of Conduct</h2>
+  <p>Membership is a privilege, revocable at the founders' discretion, usually over a drink. All members agree to the following.</p>
+  <div class="rules" style="margin-top:20px">
+    <div class="rule"><span class="tag">Governance</span><h3>Shareholder meetings at the Sandbar</h3><p>The patrol holds regular shareholder meetings at the Sandbar. Attendance is expected. Votes are taken on matters of grave importance, such as surf-style boards versus skim boards, who drives, and whether that wave counted. Founders' votes count extra. Nobody knows how much extra.</p></div>
+    <div class="rule"><span class="tag">Eligibility</span><h3>Under 35, with one exception</h3><p>Members must be under 35. There is exactly one exception. You know who you are. Everyone else knows too. Nobody brings it up at shareholder meetings.</p></div>
+    <div class="rule"><span class="tag">Protocol</span><h3>Spot Cary, call Cary</h3><p>If you are at the Sandbar or any other bar and you spot Cary on his boat, you must call him to the bar. Failure to do so is noted.</p></div>
+    <div class="rule"><span class="tag">Sound</span><h3>Extremely loud music</h3><p>You must enjoy it. You may not ask for it to be turned down. You may ask for it to be turned up.</p></div>
+    <div class="rule"><span class="tag">Vibe</span><h3>Feel-good music only</h3><p>The patrol cranks feel-good music. You must be down with the vibe. "Sheesh!" by Surfaces and Tai Verdes is the patrol's spiritual anthem.</p></div>
+    <div class="rule"><span class="tag">Diplomacy</span><h3>Handle the neighbors</h3><p>On Thursday and Friday morning patrols, you must be able to convince the neighbors that the patrol is not, in fact, sellin' dope. Charm is permitted. Receipts for wakesurf boards are helpful.</p></div>
+    <div class="rule"><span class="tag">Markets</span><h3>Respect the Nathan market</h3><p>You must not lose the Polymarket bet on whether Cary can get Nathan out of his broken boat, get him to stop pouting, and get him to join the patrol for a round. Bet accordingly.</p></div>
+    <div class="rule"><span class="tag">Tradition</span><h3>First ride, beverage of choice</h3><p>Many members start the first ride with a beverage of their "choice." The quotation marks are doing a lot of work. The driver's choice is water.</p></div>
+    <div class="rule"><span class="tag">Seasons</span><h3>No temperature complaints</h3><p>The patrol surfs in the shoulder seasons. Wetsuits are allowed. Whining is not.</p></div>
+    <div class="rule probation"><span class="tag">Discipline</span><h3>Double secret probation</h3><p>Break your leg on a stand-up jet ski and you are on double secret probation. Terms of probation are secret. Doubly.</p></div>
+  </div>
+</div></div></section>
+
+<section class="page" id="p-events"><div class="band"><div class="wrap">
+  <h2>Patrol schedule</h2>
+  <p>The boats usually go out Thursday and Friday mornings. When the patrol is on the water, it's posted here. If you're not on the list, you weren't invited. Try being more fun.</p>
+  <div class="events" id="events" style="margin-top:20px"></div>
+  
+</div></div></section>
+
+<section class="page" id="p-playlist"><div class="band"><div class="wrap grid2">
+  <div>
+    <h2>The Surf Patrol playlist</h2>
+    <p>Feel-good, loud, and curated exclusively by Cary and Tyler. Requests may be submitted. Requests will be judged.</p>
+    <div class="tracks" id="tracks" style="margin-top:16px"></div>
+    
+  </div>
+  <div class="player">
+    <h3>Now cranking</h3>
+    <div style="font-size:20px;font-weight:700" id="np-t">Sheesh!</div>
+    <div style="color:#b9c7d6" id="np-a">Surfaces, Tai Verdes</div>
+    <div class="eq" id="eq" aria-hidden="true"></div>
+    <div id="spotify"></div>
+    <p style="margin:0;color:#b9c7d6;font-size:15px">Volume control not included. Volume is always max.</p>
+  </div>
+</div></div></section>
+
+<section class="page" id="p-gallery"><div class="band"><div class="wrap">
+  <h2>Patrol photos</h2>
+  <div class="lock"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1Zm2 0h8V8a4 4 0 1 0-8 0v2Z"/></svg>Only Cary and Tyler can post photos. You may admire them.</div>
+  <div class="gal" id="gal"></div>
+  <p class="note" id="gal-note" style="margin-top:10px"></p>
+</div></div></section>
+
+<section class="page" id="p-apply"><div class="band"><div class="wrap grid2">
+  <div>
+    <h2>Apply to the patrol</h2>
+    <p>Very few applicants are accepted. The standards are stringent. To qualify, you need to be able to drive one of the wakesurf boats, spot, and surf. Or just be an all-around fun person to have on patrol. That second path is harder than it sounds.</p>
+    <p>How to apply: there is no inbox. Write your application down, waterproof it however you see fit, and surf it over to the patrol boat. If you can catch us. Applications handed over on dry land are not accepted. Applications that sink are reviewed by the fish.</p>
+    <p>Not sure you're ready? Take the self-assessment below first. It goes nowhere, which is roughly where most applications go anyway.</p>
+    <form id="form" novalidate>
+            <div><label for="f-name">Name</label><input id="f-name" required autocomplete="name"></div>
+      <div><label for="f-phone">Phone (for when the patrol calls you to the boat)</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+      <div><label for="f-age">Age (must be under 35, one exception, and it isn't you)</label><input id="f-age" type="number" inputmode="numeric" min="16" max="99"></div>
+      <div><label for="f-role">Your qualification</label><select id="f-role"><option>I can drive, spot and surf</option><option>I'm a driver</option><option>I'm a surfer</option><option>I'm just an all-around fun person</option><option>I have a boat and low standards</option></select></div>
+      <div><label for="f-vol">How loud is too loud? <span class="db" id="vol-out">110 dB</span></label><input id="f-vol" type="range" min="60" max="130" value="110"></div>
+      <div><label for="f-neighbors">The neighbors think the patrol is sellin' dope. In one sentence, convince them otherwise.</label><textarea id="f-neighbors"></textarea></div>
+      <div><label for="f-bev">Beverage of "choice" for the first ride</label><input id="f-bev"></div>
+      <label class="check"><input type="checkbox" id="f-call"> If I spot Cary's boat from a bar, I will call him over.</label>
+      <label class="check"><input type="checkbox" id="f-nathan"> I will not lose the Nathan Polymarket bet.</label>
+      <label class="check"><input type="checkbox" id="f-leg"> I understand that a broken leg on a stand-up jet ski means double secret probation.</label>
+      <div><button class="btn" type="submit">Grade my chances</button></div>
+    </form>
+    <div class="result" id="result" role="status"></div>
+  </div>
+  <div class="card">
+    <h3>Where to find the boat</h3>
+    <p>Lake Catherine, Thursday and Friday mornings, following the bass line. Check the <a href="#events">Events</a> page. Catching a moving wakesurf boat on a board is the first test. There is no second test.</p>
+    <h3 style="margin-top:16px">What reviewers look for</h3>
+    <p>Can you hold a line on the wave? Can you hold a conversation at volume? Can you keep a straight face when the neighbors come over?</p>
+    <h3 style="margin-top:16px">Automatic disqualifiers</h3>
+    <p>Being 35 or older (one exception, already taken). Asking to turn the music down. Checking the water temperature out loud. Pouting (Nathan has the patrol's lifetime allowance).</p>
+    
+  </div>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><b>Surf Patrol</b><div>Lake Catherine, Chain O'Lakes. Occasionally Channel Lake.</div></div>
+  <div>surfpatrol.club · Private patrol. Membership by invitation and questionable judgment.</div>
+</div></footer>
+
+<script>
+{
+
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const pages=["home","about","conduct","events","playlist","gallery","apply"];
+  const show=()=>{const h=location.hash.slice(1);const id=pages.includes(h)?h:"home";
+    for(const p of pages)document.getElementById("p-"+p).classList.toggle("on",p===id);
+    for(const a of document.querySelectorAll("#links a"))a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
+    window.scrollTo(0,0)};
+  window.addEventListener("hashchange",show);show();
+
+  const load=async f=>{try{const r=await fetch(f,{cache:"no-store"});return r.ok?await r.json():null}catch(e){return null}};
+  const today=new Date();today.setHours(0,0,0,0);
+  const parse=d=>{const [y,m,dd]=String(d).split("-").map(Number);return new Date(y,m-1,dd)};
+  const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  const wd=d=>d.toLocaleDateString("en-US",{weekday:"long"});
+
+  load("data/events.json").then(list=>{
+    const box=document.getElementById("events");
+    const up=(list||[]).map(e=>({...e,d:parse(e.date)})).filter(e=>!isNaN(e.d)&&e.d>=today).sort((a,b)=>a.d-b.d);
+    box.innerHTML=up.length?up.map(e=>`<div class="ev"><div class="when">${esc(fmt(e.d))}<small>${esc(wd(e.d))}${e.time?", "+esc(e.time):""}</small></div><div><h3>${esc(e.title)}</h3><div style="color:var(--soft)">${esc(e.details)}</div></div>${e.status?`<span class="pill${e.hot?" hot":""}">${esc(e.status)}</span>`:"<span></span>"}</div>`).join(""):`<div class="card">No patrols posted. Either the lake is frozen solid or the founders are at the Sandbar. Usual schedule: Thursday and Friday mornings.</div>`;
+    const st=document.querySelector("#status span");
+    st.textContent=up.length?`Next patrol: ${wd(up[0].d)} ${fmt(up[0].d)}${up[0].time?", "+up[0].time:""}`:"Patrols: Thursday and Friday mornings";
+  });
+
+  let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+  document.getElementById("eq").innerHTML=Array.from({length:28},()=>`<span style="height:${20+r()*80}%"></span>`).join("");
+  load("data/playlist.json").then(pl=>{
+    if(!pl)return;
+    const t=pl.tracks||[];
+    document.getElementById("tracks").innerHTML=t.map((x,i)=>`<div class="tr"><span class="n">${i+1}</span><div><div class="t">${esc(x.title)}</div><div class="a">${esc(x.artist)}</div></div>${x.tag?`<span class="pill${i<2?" hot":""}">${esc(x.tag)}</span>`:"<span></span>"}</div>`).join("");
+    if(pl.now_playing){document.getElementById("np-t").textContent=pl.now_playing.title||"";document.getElementById("np-a").textContent=pl.now_playing.artist||""}
+    const m=String(pl.spotify_url||"").match(/open\.spotify\.com\/(?:intl-[a-z-]+\/)?playlist\/([A-Za-z0-9]+)/);
+    if(m){const sp=document.getElementById("spotify");sp.className="spot";sp.innerHTML=`<iframe title="Surf Patrol playlist on Spotify" src="https://open.spotify.com/embed/playlist/${m[1]}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`}
+  });
+
+  const caps=["Thursday 7:42 AM, glass","The neighbor conversation","Shareholder meeting, in session","Shoulder season, 48°F water","Tyler, stand-up jet ski, both legs fine","Operation Nathan, day one"];
+  const tile=i=>{const h=[176,190,200,168,184,196][i];return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="300" fill="hsl(${h} 45% 82%)"/><circle cx="${300-i*25}" cy="70" r="28" fill="#fff4d6"/><path d="M0 170 C100 ${140+i*6} 220 200 400 160 V300 H0Z" fill="hsl(${h} 55% 48%)"/><path d="M0 220 C120 200 260 250 400 215 V300 H0Z" fill="hsl(${h} 60% 32%)"/><path d="M${150+i*12} 175 q30 -50 70 -10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="${60+i*18}" y="232" width="120" height="26" rx="13" fill="#e0823d"/></svg>`};
+  load("data/gallery.json").then(g=>{
+    const gal=document.getElementById("gal"),note=document.getElementById("gal-note");
+    const ph=(g||[]).filter(x=>x&&x.file);
+    if(ph.length){gal.innerHTML=ph.map(x=>`<figure><img src="${esc(x.file)}" alt="${esc(x.caption||"Surf Patrol photo")}" loading="lazy"><figcaption>${esc(x.caption)}</figcaption></figure>`).join("");note.textContent=""}
+    else{gal.innerHTML=caps.map((c,i)=>`<figure>${tile(i)}<figcaption>${esc(c)}</figcaption></figure>`).join("");note.textContent="Photos coming soon. The founders are still deciding which ones are legally safe to post."}
+  });
+
+  const vol=document.getElementById("f-vol"),out=document.getElementById("vol-out");
+  const vt=v=>v<90?`${v} dB (concerning)`:v<115?`${v} dB`:`${v} dB (correct answer)`;
+  vol.addEventListener("input",()=>out.textContent=vt(+vol.value));out.textContent=vt(+vol.value);
+  const form=document.getElementById("form"),res=document.getElementById("result");
+  const say=t=>{res.textContent=t;res.classList.add("on");res.scrollIntoView({block:"nearest"})};
+  form.addEventListener("submit",async e=>{e.preventDefault();
+    const v=id=>document.getElementById(id);
+    const n=v("f-name").value.trim();
+    if(!n)return say("The patrol needs a name. Even a fake one.");
+    const age=+v("f-age").value;
+    const pledges=["f-call","f-nathan","f-leg"].every(id=>v(id).checked);
+    if(age>=35)return say(`${n}, members must be under 35. The one exception has already been granted, and it wasn't to you. Don't bother surfing over.`);
+    say(pledges&&+vol.value>=100?`Promising, ${n}. Now write it down, waterproof it, and surf it over to the patrol boat on a Thursday or Friday morning. If you can catch us. Odds are not in your favor, but they never are.`:`${n}, this would be flagged before you reached the wake. Either the volume was too low or you skipped a pledge. Fix that before you paddle out.`);
+  });
+}
+</script>
+
+</body>
+</html>
