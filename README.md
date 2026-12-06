@@ -7,7 +7,7 @@ Only people with write access to this repo (Cary and Tyler) can change it.
 Edit `data/events.json` on GitHub (pencil icon), add an entry, and commit:
 
 ```json
-{"date": "2027-05-13", "time": "7:30 AM", "title": "Morning patrol, Lake Catherine", "details": "Two boats. Loud.", "status": "Confirmed", "hot": true}
+{"date": "2027-05-13", "time": "10:00 AM", "title": "Morning patrol, Lake Catherine", "details": "Two boats. Loud.", "status": "Confirmed", "hot": true}
 ```
 
 Dates are `YYYY-MM-DD`. Past dates hide themselves. The home page "Next patrol" badge uses the earliest upcoming one.
@@ -24,7 +24,7 @@ Edit `data/playlist.json`:
 
 ```json
 [
-  {"file": "photos/thursday-glass.jpg", "caption": "Thursday 7:42 AM, glass"}
+  {"file": "photos/thursday-glass.jpg", "caption": "Thursday 10:04 AM, glass"}
 ]
 ```
 

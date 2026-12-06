@@ -1,6 +1,6 @@
 [
-  {"date": "2026-12-10", "time": "7:30 AM", "title": "Morning patrol, Lake Catherine", "details": "Two boats out. Music at regulation volume (maximum).", "status": "Confirmed", "hot": true},
-  {"date": "2026-12-11", "time": "7:30 AM", "title": "Morning patrol, Lake Catherine", "details": "Shoulder-season session. Wetsuits recommended, complaints not.", "status": "Confirmed", "hot": true},
+  {"date": "2026-12-10", "time": "10:00 AM", "title": "Morning patrol, Lake Catherine", "details": "Two boats out. Music at regulation volume (maximum).", "status": "Confirmed", "hot": true},
+  {"date": "2026-12-11", "time": "10:00 AM", "title": "Morning patrol, Lake Catherine", "details": "Shoulder-season session. Wetsuits recommended, complaints not.", "status": "Confirmed", "hot": true},
   {"date": "2026-12-12", "time": "4:00 PM", "title": "Shareholder meeting, the Sandbar", "details": "Agenda: surf-style vs. skim boards, final vote. Founders' tab open.", "status": "Mandatory", "hot": false},
-  {"date": "2026-12-18", "time": "8:00 AM", "title": "Operation Nathan", "details": "Extraction from broken boat, de-pouting, round of drinks. Polymarket open.", "status": "High stakes", "hot": false}
+  {"date": "2026-12-18", "time": "10:00 AM", "title": "Operation Nathan", "details": "Extraction from broken boat, de-pouting, round of drinks. Polymarket open.", "status": "High stakes", "hot": false}
 ]

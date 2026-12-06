@@ -311,7 +311,7 @@ footer b{color:#fff;font-family:"Bowlby One",sans-serif;font-weight:400;font-siz
     if(m){const sp=document.getElementById("spotify");sp.className="spot";sp.innerHTML=`<iframe title="Surf Patrol playlist on Spotify" src="https://open.spotify.com/embed/playlist/${m[1]}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`}
   });
 
-  const caps=["Thursday 7:42 AM, glass","The neighbor conversation","Shareholder meeting, in session","Shoulder season, 48°F water","Tyler, stand-up jet ski, both legs fine","Operation Nathan, day one"];
+  const caps=["Thursday 10:04 AM, glass","The neighbor conversation","Shareholder meeting, in session","Shoulder season, 48°F water","Tyler, stand-up jet ski, both legs fine","Operation Nathan, day one"];
   const tile=i=>{const h=[176,190,200,168,184,196][i];return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="300" fill="hsl(${h} 45% 82%)"/><circle cx="${300-i*25}" cy="70" r="28" fill="#fff4d6"/><path d="M0 170 C100 ${140+i*6} 220 200 400 160 V300 H0Z" fill="hsl(${h} 55% 48%)"/><path d="M0 220 C120 200 260 250 400 215 V300 H0Z" fill="hsl(${h} 60% 32%)"/><path d="M${150+i*12} 175 q30 -50 70 -10" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="${60+i*18}" y="232" width="120" height="26" rx="13" fill="#e0823d"/></svg>`};
   load("data/gallery.json").then(g=>{
     const gal=document.getElementById("gal"),note=document.getElementById("gal-note");
