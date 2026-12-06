@@ -137,7 +137,7 @@ footer b{color:#fff;font-family:"Bowlby One",sans-serif;font-weight:400;font-siz
     <div class="wrap">
       <div class="badge"><img src="logo.jpg" alt="Surf Patrol Lake Catherine badge: a wakesurfer on a wave behind a boat full of the crew"></div>
       <div class="copy">
-        <div class="status" id="status"><i></i><span>Next patrol: Thursday morning</span></div>
+        <div class="status" id="status"><i></i><span>Next patrol: wouldn't you like to know</span></div>
         <h1>We don't chase waves. We make them.</h1>
         <p class="lede">The private, exclusive, unreasonably loud patrol of Lake Catherine, with occasional raids on Channel Lake. Water temperature is not our problem.</p>
         <div class="ctas"><a class="btn" href="#apply">Apply (good luck)</a><a class="btn alt" href="#conduct">Read the rules</a></div>
@@ -296,8 +296,6 @@ footer b{color:#fff;font-family:"Bowlby One",sans-serif;font-weight:400;font-siz
     const box=document.getElementById("events");
     const up=(list||[]).map(e=>({...e,d:parse(e.date)})).filter(e=>!isNaN(e.d)&&e.d>=today).sort((a,b)=>a.d-b.d);
     box.innerHTML=up.length?up.map(e=>`<div class="ev"><div class="when">${esc(fmt(e.d))}<small>${esc(wd(e.d))}${e.time?", "+esc(e.time):""}</small></div><div><h3>${esc(e.title)}</h3><div style="color:var(--soft)">${esc(e.details)}</div></div>${e.status?`<span class="pill${e.hot?" hot":""}">${esc(e.status)}</span>`:"<span></span>"}</div>`).join(""):`<div class="card">No patrols posted. Either the lake is frozen solid or the founders are at the Sandbar. Usual schedule: Thursday and Friday mornings.</div>`;
-    const st=document.querySelector("#status span");
-    st.textContent=up.length?`Next patrol: ${wd(up[0].d)} ${fmt(up[0].d)}${up[0].time?", "+up[0].time:""}`:"Patrols: Thursday and Friday mornings";
   });
 
   let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
