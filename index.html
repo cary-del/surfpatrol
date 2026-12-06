@@ -49,7 +49,7 @@ nav .links a[aria-current=page]{background:var(--teal);color:#06232a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#0f2a3c,#123046 55%)}}
 .hero svg.sea{position:absolute;inset:auto 0 0 0;width:100%;height:62%}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(78svh,640px)}
-.badge{background:#fff;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;padding:6%;box-shadow:0 0 0 8px var(--navy),0 18px 0 8px #0b162a33;max-width:400px;width:100%;justify-self:center}
+.badge{background:#fff;border-radius:50%;overflow:hidden;aspect-ratio:1;display:grid;place-items:center;padding:6%;box-shadow:0 0 0 8px var(--navy),0 18px 0 8px #0b162a33;max-width:400px;width:100%;justify-self:center}
 .badge img{width:100%;height:100%;object-fit:contain}
 .hero h1{color:var(--ink)}
 .hero .lede{font-size:19px;color:var(--ink);margin:16px 0 22px;max-width:34ch}
@@ -113,7 +113,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 footer b{color:#fff;font-family:"Bowlby One",sans-serif;font-weight:400;font-size:20px}
 .preview-flag{background:var(--orange);color:#1b1206;text-align:center;font-size:14px;font-weight:700;padding:6px 16px}
 @media(max-width:860px){.mvv{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:40px}.badge{max-width:240px;order:2}.ev{grid-template-columns:max-content minmax(0,1fr)}.ev .pill{grid-column:2;justify-self:start}}
+@media(max-width:700px){nav{padding:8px 0 0}nav .wrap{gap:4px}nav .brand{padding:0 16px}nav .links{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:0 12px 8px;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none;padding:8px 12px}.ev{grid-template-columns:minmax(0,1fr);gap:8px}.ev .pill{justify-self:start}.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-bottom:40px}.badge{max-width:240px;order:2}}
 </style>
 </head>
 <body>
@@ -210,7 +210,7 @@ footer b{color:#fff;font-family:"Bowlby One",sans-serif;font-weight:400;font-siz
   <h2>Patrol schedule</h2>
   <p>The boats usually go out Thursday and Friday mornings. When the patrol is on the water, it's posted here. If you're not on the list, you weren't invited. Try being more fun.</p>
   <div class="card" style="margin-top:16px;background:var(--foam);border:0"><h3>Patrol season</h3><p style="margin:0">We live in Illinois, so the season starts the day the boats, lifts and piers go in the water. We aim for April 1st, no joke. We surf Thursday and Friday mornings until the very last day of October, when everything comes out and the patrol enters its annual grieving process. Everything in between is shoulder season, and the patrol doesn't care about the water temperature.</p></div>
-  <div class="events" id="events" style="margin-top:20px"></div>
+  <div class="events" id="evlist" style="margin-top:20px"></div>
   
 </div></div></section>
 
@@ -284,6 +284,7 @@ footer b{color:#fff;font-family:"Bowlby One",sans-serif;font-weight:400;font-siz
   const show=()=>{const h=location.hash.slice(1);const id=pages.includes(h)?h:"home";
     for(const p of pages)document.getElementById("p-"+p).classList.toggle("on",p===id);
     for(const a of document.querySelectorAll("#links a"))a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");
+    const cur=document.querySelector("#links a[aria-current]");if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});
     window.scrollTo(0,0)};
   window.addEventListener("hashchange",show);show();
 
@@ -294,7 +295,7 @@ footer b{color:#fff;font-family:"Bowlby One",sans-serif;font-weight:400;font-siz
   const wd=d=>d.toLocaleDateString("en-US",{weekday:"long"});
 
   load("data/events.json").then(list=>{
-    const box=document.getElementById("events");
+    const box=document.getElementById("evlist");
     const up=(list||[]).map(e=>({...e,d:parse(e.date)})).filter(e=>!isNaN(e.d)&&e.d>=today).sort((a,b)=>a.d-b.d);
     box.innerHTML=up.length?up.map(e=>`<div class="ev"><div class="when">${esc(fmt(e.d))}<small>${esc(wd(e.d))}${e.time?", "+esc(e.time):""}</small></div><div><h3>${esc(e.title)}</h3><div style="color:var(--soft)">${esc(e.details)}</div></div>${e.status?`<span class="pill${e.hot?" hot":""}">${esc(e.status)}</span>`:"<span></span>"}</div>`).join(""):`<div class="card">No patrols posted. Either the lake is frozen solid or the founders are at the Sandbar. Usual schedule: Thursday and Friday mornings.</div>`;
   });
